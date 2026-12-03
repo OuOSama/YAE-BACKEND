@@ -13,19 +13,19 @@
 	"dependencies": {
 		"@elysia/cors": "^1.4.3",
 		"@elysia/openapi": "^1.4.17",
-		"better-auth": "^1.7.27",
+		"better-auth": "^1.7.29",
 		"drizzle-orm": "^0.45.4",
 		"drizzle-typebox": "^0.3.3",
 		"elysia": "latest",
-		"logixlysia": "^6.14.0",
-		"postgres": "^3.4.9"
+		"logixlysia": "^6.15.0",
+		"postgres": "^4.2.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.5.7",
+		"@biomejs/biome": "2.6.10",
 		"bun-types": "latest",
 		"drizzle-kit": "^0.31.11",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.6.2"
+		"lint-staged": "^17.6.3"
 	},
 	"lint-staged": {
 		"*.{ts,json}": [
