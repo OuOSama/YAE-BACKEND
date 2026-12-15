@@ -29,6 +29,8 @@ projects:
         sync: false
       - key: PORT
         sync: false
+      - key: TEST
+        sync: false
       region: singapore
       dockerContext: .
       dockerfilePath: ./Dockerfile
