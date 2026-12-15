@@ -121,7 +121,6 @@ BETTER_AUTH_API_KEY     =   https://dash.better-auth.com/onboarding
 
 ---
 
-
 ## 📚 Learn More
 
 | Resource         | Link                                            |
