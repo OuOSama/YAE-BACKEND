@@ -20,4 +20,9 @@ export const auth = betterAuth({
 		},
 	},
 	plugins: [dash()],
+	advanced: {
+		ipAddress: {
+			ipAddressHeaders: ['cf-connecting-ip', 'x-forwarded-for'],
+		},
+	},
 });
