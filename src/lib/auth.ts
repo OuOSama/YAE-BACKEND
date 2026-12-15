@@ -5,6 +5,7 @@ import { db } from '@/database/client'; // your drizzle instance
 import { table } from '@/database/schema';
 
 export const auth = betterAuth({
+	appName: 'YAE',
 	baseURL: process.env.BACKEND_URL,
 	database: drizzleAdapter(db, {
 		provider: 'pg', // or "mysql", "sqlite"
