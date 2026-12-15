@@ -1,9 +1,7 @@
-// src/database/schema/auth/verification.ts
+import * as t from 'drizzle-orm/pg-core';
+import { pgTable } from 'drizzle-orm/pg-core';
 
-import * as t from 'drizzle-orm/pg-core'
-import { pgTable } from 'drizzle-orm/pg-core'
-
-export const verifications = pgTable('verification', {
+export const verifications = pgTable('verifications', {
 	id: t.text('id').primaryKey(),
 	identifier: t.text('identifier').notNull(),
 	value: t.text('value').notNull(),
@@ -16,7 +14,4 @@ export const verifications = pgTable('verification', {
 	updatedAt: t
 		.timestamp('updated_at', { precision: 6, withTimezone: true })
 		.notNull(),
-})
-
-export type InsertVerification = typeof verifications.$inferInsert
-export type SelectVerification = typeof verifications.$inferSelect
+});

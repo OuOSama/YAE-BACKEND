@@ -1,10 +1,8 @@
-// src/database/schema/auth/session.ts
+import * as t from 'drizzle-orm/pg-core';
+import { pgTable } from 'drizzle-orm/pg-core';
+import { users } from './users';
 
-import * as t from 'drizzle-orm/pg-core'
-import { pgTable } from 'drizzle-orm/pg-core'
-import { users } from './users'
-
-export const sessions = pgTable('session', {
+export const sessions = pgTable('sessions', {
 	id: t.text('id').primaryKey(),
 	userId: t
 		.text('user_id')
@@ -22,7 +20,4 @@ export const sessions = pgTable('session', {
 	updatedAt: t
 		.timestamp('updated_at', { precision: 6, withTimezone: true })
 		.notNull(),
-})
-
-export type InsertSession = typeof sessions.$inferInsert
-export type SelectSession = typeof sessions.$inferSelect
+});

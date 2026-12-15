@@ -1,9 +1,7 @@
-// src/database/schema/auth/users.ts
+import * as t from 'drizzle-orm/pg-core';
+import { pgTable } from 'drizzle-orm/pg-core';
 
-import * as t from 'drizzle-orm/pg-core'
-import { pgTable } from 'drizzle-orm/pg-core'
-
-export const users = pgTable('user', {
+export const users = pgTable('users', {
 	id: t.text('id').primaryKey(),
 	name: t.text('name').notNull(),
 	email: t.varchar('email', { length: 255 }).notNull().unique(),
@@ -15,7 +13,4 @@ export const users = pgTable('user', {
 	updatedAt: t
 		.timestamp('updated_at', { precision: 6, withTimezone: true })
 		.notNull(),
-})
-
-export type InsertUser = typeof users.$inferInsert
-export type SelectUser = typeof users.$inferSelect
+});

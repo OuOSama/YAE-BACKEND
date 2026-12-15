@@ -1,47 +1,73 @@
 {
-	"version": 1,
 	"skills": {
 		"better-auth-best-practices": {
-			"source": "better-auth/skills",
-			"sourceType": "github",
+			"commit": "20c9e88a5c007461a703f1c213572b073196113e",
+			"computedHash": "2773c3687f2cf96d659049ebf2d8c86058a33541b09360712df0dc6b1404c403",
 			"skillPath": "better-auth/best-practices/SKILL.md",
-			"computedHash": "9ab075b5061be2a5f299c10505667345cc1ec76e8de4120901cfd586643e776f"
+			"source": "better-auth/skills",
+			"sourceType": "github"
 		},
 		"better-auth-security-best-practices": {
-			"source": "better-auth/skills",
-			"sourceType": "github",
+			"commit": "20c9e88a5c007461a703f1c213572b073196113e",
+			"computedHash": "36e9710eaa13c61c00bec00a4902fdc6ed829e6de13127238ae57494e93c1d9d",
 			"skillPath": "security/SKILL.md",
-			"computedHash": "ed38caef4b297cc399d717258d6ea4e6ecb8894c453c83450064c7e7c6e5cc02"
-		},
-		"create-auth-skill": {
 			"source": "better-auth/skills",
-			"sourceType": "github",
+			"sourceType": "github"
+		},
+		"create-auth": {
+			"commit": "20c9e88a5c007461a703f1c213572b073196113e",
+			"computedHash": "6f68253a5ab812aa8c9b70c57609aca763093a594e3b07163142e0fa7d64904a",
 			"skillPath": "better-auth/create-auth/SKILL.md",
-			"computedHash": "393e8d2d795fa5797c9a4e0665f29183ea2e140233db59746d510340a10456e6"
+			"source": "better-auth/skills",
+			"sourceType": "github"
+		},
+		"drizzle": {
+			"computedHash": "c91331769b0cf9a9f5592d9ea5cf0998fdfcd81c4ed1fb0d8784ada819a797e9",
+			"source": "./node_modules/drizzle-kit/skills",
+			"sourceType": "local"
 		},
 		"elysiajs": {
-			"source": "elysiajs/skills",
-			"sourceType": "github",
+			"commit": "1466d85aa4f2a0fec91f71311e65bbfa91aa7dc5",
+			"computedHash": "a6c0405d2b902e2fe6227d612812d376f5ebb568ea55ec28634f92abf16485c4",
 			"skillPath": "elysia/SKILL.md",
-			"computedHash": "1f8cdb3c66e6127bd7e31fd5478bf912d976059896629cc58eec031f9bae0c74"
+			"source": "elysiajs/skills",
+			"sourceType": "github"
 		},
 		"email-and-password-best-practices": {
-			"source": "better-auth/skills",
-			"sourceType": "github",
+			"commit": "20c9e88a5c007461a703f1c213572b073196113e",
+			"computedHash": "407c1244202876daa748818ed41dc55afde1b3f7aec48ae3a1f1c8a7ee40465e",
 			"skillPath": "better-auth/emailAndPassword/SKILL.md",
-			"computedHash": "7786d722fa682b3d6a99793e73a9d51b59becefa595676134a993020633e068f"
+			"source": "better-auth/skills",
+			"sourceType": "github"
 		},
 		"organization-best-practices": {
-			"source": "better-auth/skills",
-			"sourceType": "github",
+			"commit": "20c9e88a5c007461a703f1c213572b073196113e",
+			"computedHash": "e5b1238c3b62c789918fe397ed52787742e50944343de33f459629f29b0fe922",
 			"skillPath": "better-auth/organization/SKILL.md",
-			"computedHash": "fa7a76e45a1f9632e6d63e92b476cf566e64f6e93a2c8ee00bc77b4a74008fbd"
+			"source": "better-auth/skills",
+			"sourceType": "github"
+		},
+		"supabase": {
+			"commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+			"computedHash": "2fbff32fd63b7d31585cacf0ed43e5bf8d05dd20d6c0c751d256cb967a00eec1",
+			"skillPath": "skills/supabase/SKILL.md",
+			"source": "supabase/agent-skills",
+			"sourceType": "github"
+		},
+		"supabase-postgres-best-practices": {
+			"commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+			"computedHash": "3eb972c2d7c818e544e35cc33ea8d7147d4d78ae08142ef40037b0fbac7a2505",
+			"skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
+			"source": "supabase/agent-skills",
+			"sourceType": "github"
 		},
 		"two-factor-authentication-best-practices": {
-			"source": "better-auth/skills",
-			"sourceType": "github",
+			"commit": "20c9e88a5c007461a703f1c213572b073196113e",
+			"computedHash": "89ca7fde92a69aec2cf7407d29058c5428e17d228e2578c79e0129d128524f38",
 			"skillPath": "better-auth/twoFactor/SKILL.md",
-			"computedHash": "c4f3a299c62c1985b774b7c28e53b7e55c565dbf973fd52b08899e4bcfffa3f9"
+			"source": "better-auth/skills",
+			"sourceType": "github"
 		}
-	}
+	},
+	"version": 2
 }
