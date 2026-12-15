@@ -8,6 +8,7 @@ COPY bun.lock bun.lock
 
 RUN bun install
 
+COPY tsconfig.json tsconfig.json
 COPY ./src ./src
 COPY ./drizzle ./drizzle
 
