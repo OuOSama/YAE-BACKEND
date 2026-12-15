@@ -7,15 +7,15 @@
 		"biome": "bunx --bun @biomejs/biome check --write",
 		"prepare": "husky",
 		"db:gen": "bunx drizzle-kit generate",
-		"db:migrate": "bunx drizzle-kit migrate",
-		"db:push": "bunx drizzle-kit push"
+		"db:migrate": "bunx --env-file=.env.development.local drizzle-kit migrate",
+		"db:push": "bunx --env-file=.env.development.local drizzle-kit push"
 	},
 	"dependencies": {
 		"@better-auth/infra": "^0.4.36",
 		"@elysia/cors": "^1.4.3",
 		"@elysia/openapi": "^1.4.17",
 		"better-auth": "^1.7.30",
-		"drizzle-orm": "^0.45.4",
+		"drizzle-orm": "^1.0.0-rc.6",
 		"drizzle-typebox": "^0.3.3",
 		"elysia": "latest",
 		"logixlysia": "^6.18.0",
@@ -24,7 +24,7 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.6.11",
 		"bun-types": "latest",
-		"drizzle-kit": "^0.31.11",
+		"drizzle-kit": "^1.0.0-rc.6",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.7.0"
 	},
