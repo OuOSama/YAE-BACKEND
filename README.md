@@ -95,35 +95,24 @@ bun run dev
 ## 🔧 Environment Setup
 
 ```env
-# .env
-DATABASE_URL=postgres://user:pass@localhost:5432/yae_db
-SERVICE_JWT_SECRET=your-jwt-secret
-SERVICE_BOT_TOKEN=your-service-key
-OPENAI_API_KEY=http://localhost:8000/v1
+PORT                    =   3001
+BETTER_AUTH_SECRET      =   [REPLACE WITH ANYTHING]
+BETTER_AUTH_URL         =   http://localhost:3001 # Base URL of your app
+
+# Connect to Postgres via the shared transaction-mode pooler (IPv4-only)
+DATABASE_URL            =   "postgresql://postgres.kxoyswlrlxnznnbvpynk:[YOUR-PASSWORD]@aws-1-ap-southeast-1.pooler.supabase.com:6543/postgres"
+
+DISCORD_CLIENT_ID       =   https://discord.com/developers/home
+DISCORD_CLIENT_SECRET   =   https://discord.com/developers/home
+
+FRONTEND_URL            =   http://localhost:3000
+BACKEND_URL             =   http://localhost:3001
+
+BETTER_AUTH_API_KEY     =   https://dash.better-auth.com/onboarding
 ```
 
 ---
 
-## 🧪 Testing
-
-```bash
-bun test          # All tests + coverage
-bun test:prod     # Production environment
-```
-
-📍 Tests located in `__test__/**/*.test.ts`
-
----
-
-## ⚡ Pro Tips
-
-| ⚠️            | Details                                              |
-| ------------- | ---------------------------------------------------- |
-| **vLLM**      | OpenAI-compatible endpoint (not official API)        |
-| **CORS**      | Hardcoded to `localhost:3000` → use env var for prod |
-| **Broadcast** | In-memory only → use Redis for production            |
-
----
 
 ## 📚 Learn More
 
@@ -136,13 +125,6 @@ bun test:prod     # Production environment
 | **Auth**         | [better-auth](https://www.better-auth.com)      |
 
 ---
-
-## ✅ Pre-Commit Checklist
-
-```bash
-bun check    # ✨ Format & lint
-bun test     # 🧪 Run tests
-```
 
 Husky enforces automatically on commit.
 
