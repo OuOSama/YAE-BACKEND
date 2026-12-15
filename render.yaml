@@ -1,0 +1,36 @@
+# Exported from Render on 2026-12-15T16:58:33Z
+version: "1"
+projects:
+- name: YAE
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: YAE-BACKEND
+      runtime: docker
+      repo: https://github.com/OuOSama/YAE-BACKEND
+      plan: free
+      envVars:
+      - key: BETTER_AUTH_API_KEY
+        sync: false
+      - key: BACKEND_URL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: BETTER_AUTH_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        sync: false
+      - key: PORT
+        sync: false
+      region: singapore
+      dockerContext: .
+      dockerfilePath: ./Dockerfile
+      autoDeployTrigger: commit
+  
