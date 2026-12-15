@@ -14,6 +14,14 @@ _powered by Bun & Elysia.js_
 
 ---
 
+## ☁️ One-Click Deploy
+
+Deploy your own instance of **YAE BACKEND** directly to Render:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/OuOSama/YAE-BACKEND)
+
+---
+
 ## 🎯 Features
 
 | Feature          | Description                             |
@@ -139,3 +147,5 @@ Start with `bun run dev` and dive into [AGENTS.md](AGENTS.md)
 **MIT License**
 
 </div>
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/OuOSama/YAE-BACKEND)
