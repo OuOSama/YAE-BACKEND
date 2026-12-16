@@ -22,15 +22,6 @@ Deploy your own instance of **YAE BACKEND** directly to Render:
 
 ---
 
-## 🎯 Features
-
-| Feature          | Description                             |
-| ---------------- | --------------------------------------- |
-| 🧬 **Type-Safe** | Full TypeScript + Drizzle ORM inference |
-| 📚 **Auto-Docs** | OpenAPI 3.0 auto-generated              |
-
----
-
 ## 🏃 Quick Start
 
 ```bash
@@ -48,28 +39,30 @@ bun run dev
 
 ---
 
-## 🎮 Commands
+## 🎯 Commands
 
-| Command              | Purpose                     |
-| -------------------- | --------------------------- |
-| `bun run dev`        | 🔥 Development (hot-reload) |
-| `bun run start`      | ⚙️ Production mode          |
-| `bun test`           | 🧪 Run tests with coverage  |
-| `bun check`          | ✨ Format & lint            |
-| `bun run db:gen`     | 🗄️ Generate migration       |
-| `bun run db:migrate` | 🗄️ Apply migrations         |
+| Command              | Purpose                                            |
+| -------------------- | -------------------------------------------------- |
+| `bun run dev`        |  Development (hot-reload)                        |
+| `bun run start`      |  Production mode                                 |
+| `bun test`           |  Run tests with coverage                         |
+| `bun check`          |  Format & lint                                   |
+| `bun run db:gen`     |  Generate migration                              |
+| `bun run db:migrate` |  Apply migrations                                |
+| `bun run db:push`    |  push schema to database without save history    |
 
 ---
 
 ## 🏛️ Architecture
 
-**Modular Monolith** → 3 independent modules:
 
 ```
 📦 src/
- ├─ 📡 modules/broadcast/ → WebSocket pub/sub
- ├─ 🗄️  database/         → Drizzle ORM schemas
- └─ 🛡️  lib/auth.ts         → Auth utilities
+ ├─ 📁 database/            → Drizzle ORM schemas
+ └─ 📁 lib/auth.ts          → Auth utilities
+ ├─ 📁 modules/             → All modules/endpoint here
+ └─ 📁 plugins/             → All plugins here
+ └─ 📁 types/               → All type here
 ```
 
 **Each module:**
@@ -126,16 +119,10 @@ BETTER_AUTH_API_KEY     =   https://dash.better-auth.com/onboarding
 | Resource         | Link                                            |
 | ---------------- | ----------------------------------------------- |
 | **Development**  | [AGENTS.md](AGENTS.md) — Patterns & conventions |
-| **Architecture** | [docs/systems/](docs/systems/) — Deep-dives     |
 | **Framework**    | [Elysia Docs](https://elysiajs.com)             |
 | **Database**     | [Drizzle Docs](https://orm.drizzle.team)        |
 | **Auth**         | [better-auth](https://www.better-auth.com)      |
 
----
-
-Husky enforces automatically on commit.
-
----
 
 <div align="center">
 
@@ -146,5 +133,3 @@ Start with `bun run dev` and dive into [AGENTS.md](AGENTS.md)
 **MIT License**
 
 </div>
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/OuOSama/YAE-BACKEND)
