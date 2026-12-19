@@ -2,7 +2,7 @@ name: Code quality
 
 on:
   push:
-    branches: [main, dev, re-write]
+    branches: [main, dev]
   pull_request:
 
 concurrency:
