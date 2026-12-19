@@ -1,5 +1,5 @@
-import { Elysia } from 'elysia';
-import logixlysia from 'logixlysia';
+import { Elysia } from 'elysia'
+import logixlysia from 'logixlysia'
 
 export const logixlysiaPlugin = logixlysia({
 	config: {
@@ -15,8 +15,8 @@ export const logixlysiaPlugin = logixlysia({
 		autoRedact: true,
 		pino: { level: 'debug' },
 	},
-});
+})
 
 export const yaeLoggerPlugin = new Elysia({ name: 'yae-logger' })
 	.use(logixlysiaPlugin)
-	.as('global');
+	.as('global')

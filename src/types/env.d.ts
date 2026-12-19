@@ -1,12 +1,12 @@
 declare module 'bun' {
 	interface Env {
-		FRONTEND_URL: string;
-		BACKEND_URL: string;
-		PORT: string;
+		FRONTEND_URL: string
+		BACKEND_URL: string
+		PORT: string
 
-		DATABASE_URL: string;
+		DATABASE_URL: string
 
-		DISCORD_CLIENT_ID: string;
-		DISCORD_CLIENT_SECRET: string;
+		DISCORD_CLIENT_ID: string
+		DISCORD_CLIENT_SECRET: string
 	}
 }

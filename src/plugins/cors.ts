@@ -1,5 +1,5 @@
-import { cors } from '@elysia/cors';
-import { Elysia } from 'elysia';
+import { cors } from '@elysia/cors'
+import { Elysia } from 'elysia'
 
 export const yaeCorsPlugin = new Elysia().use(
 	cors({
@@ -8,4 +8,4 @@ export const yaeCorsPlugin = new Elysia().use(
 		credentials: true,
 		allowedHeaders: ['Content-Type', 'Authorization'],
 	}).as('global'),
-);
+)

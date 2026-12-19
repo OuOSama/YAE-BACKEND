@@ -1,5 +1,5 @@
-import * as t from 'drizzle-orm/pg-core';
-import { pgTable } from 'drizzle-orm/pg-core';
+import * as t from 'drizzle-orm/pg-core'
+import { pgTable } from 'drizzle-orm/pg-core'
 
 export const users = pgTable('users', {
 	id: t.text('id').primaryKey(),
@@ -13,4 +13,4 @@ export const users = pgTable('users', {
 	updatedAt: t
 		.timestamp('updated_at', { precision: 6, withTimezone: true })
 		.notNull(),
-});
+})

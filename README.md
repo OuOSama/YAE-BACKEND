@@ -41,20 +41,19 @@ bun run dev
 
 ## 🎯 Commands
 
-| Command              | Purpose                                            |
-| -------------------- | -------------------------------------------------- |
-| `bun run dev`        |  Development (hot-reload)                        |
-| `bun run start`      |  Production mode                                 |
-| `bun test`           |  Run tests with coverage                         |
-| `bun check`          |  Format & lint                                   |
-| `bun run db:gen`     |  Generate migration                              |
-| `bun run db:migrate` |  Apply migrations                                |
-| `bun run db:push`    |  push schema to database without save history    |
+| Command              | Purpose                                      |
+| -------------------- | -------------------------------------------- |
+| `bun run dev`        | Development (hot-reload)                     |
+| `bun run start`      | Production mode                              |
+| `bun test`           | Run tests with coverage                      |
+| `bun check`          | Format & lint                                |
+| `bun run db:gen`     | Generate migration                           |
+| `bun run db:migrate` | Apply migrations                             |
+| `bun run db:push`    | push schema to database without save history |
 
 ---
 
 ## 🏛️ Architecture
-
 
 ```
 📦 src/
@@ -116,13 +115,12 @@ BETTER_AUTH_API_KEY     =   https://dash.better-auth.com/onboarding
 
 ## 📚 Learn More
 
-| Resource         | Link                                            |
-| ---------------- | ----------------------------------------------- |
-| **Development**  | [AGENTS.md](AGENTS.md) — Patterns & conventions |
-| **Framework**    | [Elysia Docs](https://elysiajs.com)             |
-| **Database**     | [Drizzle Docs](https://orm.drizzle.team)        |
-| **Auth**         | [better-auth](https://www.better-auth.com)      |
-
+| Resource        | Link                                            |
+| --------------- | ----------------------------------------------- |
+| **Development** | [AGENTS.md](AGENTS.md) — Patterns & conventions |
+| **Framework**   | [Elysia Docs](https://elysiajs.com)             |
+| **Database**    | [Drizzle Docs](https://orm.drizzle.team)        |
+| **Auth**        | [better-auth](https://www.better-auth.com)      |
 
 <div align="center">
 

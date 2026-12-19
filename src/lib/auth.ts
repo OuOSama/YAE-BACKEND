@@ -1,8 +1,8 @@
-import { dash } from '@better-auth/infra';
-import { betterAuth } from 'better-auth';
-import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { db } from '@/database/client'; // your drizzle instance
-import { table } from '@/database/schema';
+import { dash } from '@better-auth/infra'
+import { betterAuth } from 'better-auth'
+import { drizzleAdapter } from 'better-auth/adapters/drizzle'
+import { db } from '@/database/client' // your drizzle instance
+import { table } from '@/database/schema'
 
 export const auth = betterAuth({
 	appName: 'YAE',
@@ -25,4 +25,4 @@ export const auth = betterAuth({
 			ipAddressHeaders: ['cf-connecting-ip', 'x-forwarded-for'],
 		},
 	},
-});
+})

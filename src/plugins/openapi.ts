@@ -1,7 +1,7 @@
-import { openapi } from '@elysia/openapi';
-import { Elysia } from 'elysia';
+import { openapi } from '@elysia/openapi'
+import { Elysia } from 'elysia'
 
-const isDev = process.env.NODE_ENV !== 'production';
+const isDev = process.env.NODE_ENV !== 'production'
 
 export const yaeOpenApiPlugin = isDev
 	? new Elysia().use(
@@ -32,4 +32,4 @@ export const yaeOpenApiPlugin = isDev
 				},
 			}),
 		)
-	: new Elysia();
+	: new Elysia()

@@ -1,5 +1,5 @@
-import { randomUUIDv7 } from 'bun';
-import { pgTable, timestamp, varchar } from 'drizzle-orm/pg-core';
+import { randomUUIDv7 } from 'bun'
+import { pgTable, timestamp, varchar } from 'drizzle-orm/pg-core'
 
 export const test_users = pgTable('test_user', {
 	id: varchar('id')
@@ -10,4 +10,4 @@ export const test_users = pgTable('test_user', {
 	email: varchar('email').notNull().unique(),
 	salt: varchar('salt', { length: 64 }).notNull(),
 	createdAt: timestamp('created_at').defaultNow().notNull(),
-});
+})
