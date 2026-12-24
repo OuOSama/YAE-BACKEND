@@ -8,7 +8,8 @@
 		"prepare": "husky",
 		"db:gen": "bunx drizzle-kit generate",
 		"db:migrate": "bunx --env-file=.env.development.local drizzle-kit migrate",
-		"db:push": "bunx --env-file=.env.development.local drizzle-kit push"
+		"db:push": "bunx --env-file=.env.development.local drizzle-kit push",
+		"typecheck": "bun check"
 	},
 	"dependencies": {
 		"@better-auth/infra": "^0.4.36",
@@ -34,5 +35,9 @@
 			"biome check --write --no-errors-on-unmatched"
 		]
 	},
-	"license": "MIT"
+	"license": "MIT",
+	"private": true,
+	"peerDependencies": {
+		"typescript": "^7"
+	}
 }
