@@ -88,7 +88,6 @@ bun run dev
 | ORM        | **Drizzle**     | latest  | Type-safe queries with inference     |
 | Auth       | **better-auth** | latest  | OAuth + session management           |
 | Validation | **TypeBox**     | -       | Runtime schema validation            |
-| Linter     | **Biome**       | latest  | Format & lint automation             |
 
 ---
 
