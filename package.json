@@ -14,20 +14,20 @@
 		"@better-auth/infra": "^0.4.36",
 		"@elysia/cors": "^1.4.3",
 		"@elysia/openapi": "^1.4.17",
-		"better-auth": "^1.7.30",
+		"better-auth": "^1.7.32",
 		"drizzle-orm": "^1.0.0-rc.6",
 		"drizzle-typebox": "^0.3.3",
-		"elysia": "latest",
-		"logixlysia": "^6.18.0",
+		"elysia": "^1.4.34",
+		"logixlysia": "^6.20.2",
 		"postgres": "^4.3.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
+		"@biomejs/biome": "2.6.12",
 		"@types/bun": "^1.5.0",
-		"bun-types": "latest",
+		"bun-types": "^1.5.0",
 		"drizzle-kit": "^1.0.0-rc.6",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.7.0"
+		"lint-staged": "^17.7.1"
 	},
 	"lint-staged": {
 		"*.{ts,json}": [
