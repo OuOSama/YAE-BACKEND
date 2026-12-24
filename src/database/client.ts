@@ -7,7 +7,7 @@ if (!databaseUrl) throw new Error('DATABASE_URL is not set')
 let connectionString = databaseUrl
 if (connectionString.includes('postgres:postgres@supabase_db_')) {
 	const url = new URL(connectionString)
-	url.hostname = url.hostname.split('_')[1]
+	url.hostname = url.hostname.split('_')[1] ?? url.hostname
 	connectionString = url.href
 }
 
