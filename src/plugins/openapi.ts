@@ -1,7 +1,7 @@
 import { openapi } from '@elysia/openapi'
 import { Elysia } from 'elysia'
 
-const isDev = process.env.NODE_ENV !== 'production'
+import { isDev } from '@/lib/env'
 
 export const yaeOpenApiPlugin = isDev
 	? new Elysia().use(
