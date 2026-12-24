@@ -4,7 +4,6 @@
 	"scripts": {
 		"dev": "NODE_ENV=development bun --bun run --watch src/app.ts",
 		"start": "NODE_ENV=production bun --bun run src/app.ts",
-		"biome": "bunx --bun @biomejs/biome check --write",
 		"prepare": "husky",
 		"db:gen": "bunx drizzle-kit generate",
 		"db:migrate": "bunx --env-file=.env.development.local drizzle-kit migrate",
@@ -23,7 +22,6 @@
 		"postgres": "^4.3.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.12",
 		"@types/bun": "^1.5.0",
 		"bun-types": "^1.5.0",
 		"drizzle-kit": "^1.0.0-rc.6",
@@ -31,9 +29,11 @@
 		"lint-staged": "^17.7.1"
 	},
 	"lint-staged": {
-		"*.{ts,json}": [
-			"biome check --write --no-errors-on-unmatched"
-		]
+		"*.ts": [
+			"bun lint --no-script --fix",
+			"bun fmt --no-script"
+		],
+		"*.json": "bun fmt --no-script"
 	},
 	"license": "MIT",
 	"private": true,

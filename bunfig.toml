@@ -1,0 +1,10 @@
+[fmt]
+useTabs = true      # indentStyle: tab
+singleQuote = true  # quoteStyle: single
+semi = false        # semicolons: asNeeded
+printWidth = 100
+sortImports = true  # organizeImports
+ignorePatterns = [".agents/", ".vscode/", "**/*.md", "**/*.yml", "**/*.yaml", "**/*.toml"]
+
+[lint]
+ignorePatterns = [".agents/", ".vscode/"]
