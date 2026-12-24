@@ -1,6 +1,7 @@
 import { dash } from '@better-auth/infra'
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
+
 import { db } from '@/database/client' // your drizzle instance
 import { table } from '@/database/schema'
 

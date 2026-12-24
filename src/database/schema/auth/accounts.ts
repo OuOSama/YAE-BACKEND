@@ -1,5 +1,6 @@
 import * as t from 'drizzle-orm/pg-core'
 import { pgTable } from 'drizzle-orm/pg-core'
+
 import { users } from './users'
 
 export const accounts = pgTable('accounts', {
@@ -23,10 +24,6 @@ export const accounts = pgTable('accounts', {
 	scope: t.text('scope'),
 	idToken: t.text('id_token'),
 	password: t.text('password'),
-	createdAt: t
-		.timestamp('created_at', { precision: 6, withTimezone: true })
-		.notNull(),
-	updatedAt: t
-		.timestamp('updated_at', { precision: 6, withTimezone: true })
-		.notNull(),
+	createdAt: t.timestamp('created_at', { precision: 6, withTimezone: true }).notNull(),
+	updatedAt: t.timestamp('updated_at', { precision: 6, withTimezone: true }).notNull(),
 })

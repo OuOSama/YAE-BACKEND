@@ -17,6 +17,4 @@ export const logixlysiaPlugin = logixlysia({
 	},
 })
 
-export const yaeLoggerPlugin = new Elysia({ name: 'yae-logger' })
-	.use(logixlysiaPlugin)
-	.as('global')
+export const yaeLoggerPlugin = new Elysia({ name: 'yae-logger' }).use(logixlysiaPlugin).as('global')

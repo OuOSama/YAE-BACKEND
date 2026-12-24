@@ -2,7 +2,6 @@ import { Elysia } from 'elysia'
 
 // modules
 import { userManage } from '@/modules/users'
-
 // plugin
 import { yaeAuthPlugin } from '@/plugins/betterAuth'
 import { yaeCorsPlugin } from '@/plugins/cors'

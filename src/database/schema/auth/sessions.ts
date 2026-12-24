@@ -1,5 +1,6 @@
 import * as t from 'drizzle-orm/pg-core'
 import { pgTable } from 'drizzle-orm/pg-core'
+
 import { users } from './users'
 
 export const sessions = pgTable('sessions', {
@@ -9,15 +10,9 @@ export const sessions = pgTable('sessions', {
 		.notNull()
 		.references(() => users.id, { onDelete: 'cascade' }),
 	token: t.varchar('token', { length: 255 }).notNull().unique(),
-	expiresAt: t
-		.timestamp('expires_at', { precision: 6, withTimezone: true })
-		.notNull(),
+	expiresAt: t.timestamp('expires_at', { precision: 6, withTimezone: true }).notNull(),
 	ipAddress: t.text('ip_address'),
 	userAgent: t.text('user_agent'),
-	createdAt: t
-		.timestamp('created_at', { precision: 6, withTimezone: true })
-		.notNull(),
-	updatedAt: t
-		.timestamp('updated_at', { precision: 6, withTimezone: true })
-		.notNull(),
+	createdAt: t.timestamp('created_at', { precision: 6, withTimezone: true }).notNull(),
+	updatedAt: t.timestamp('updated_at', { precision: 6, withTimezone: true }).notNull(),
 })

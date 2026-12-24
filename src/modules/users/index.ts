@@ -1,7 +1,7 @@
 import { createInsertSchema } from 'drizzle-typebox'
 import Elysia, { t } from 'elysia'
-import { table } from '@/database/schema'
 
+import { table } from '@/database/schema'
 import { yaeLoggerPlugin } from '@/plugins/logger'
 
 const _createUser = createInsertSchema(table.test_users, {
