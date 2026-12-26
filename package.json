@@ -8,24 +8,27 @@
 		"db:gen": "bunx drizzle-kit generate",
 		"db:migrate": "bunx --env-file=.env.development.local drizzle-kit migrate",
 		"db:push": "bunx --env-file=.env.development.local drizzle-kit push",
+		"local:webhook": "bunx @stripe/cli listen --all-snapshot --forward-to localhost:3001/api/auth/stripe/webhook",
 		"check": "bun lint --fix && bun fmt && bun check",
 		"typecheck": "bun check"
 	},
 	"dependencies": {
 		"@better-auth/infra": "^0.4.36",
+		"@better-auth/stripe": "^1.7.32",
 		"@elysia/cors": "^1.4.3",
 		"@elysia/openapi": "^1.4.17",
 		"better-auth": "^1.7.32",
-		"drizzle-orm": "^1.0.0-rc.6",
+		"drizzle-orm": "^0.45.4",
 		"drizzle-typebox": "^0.3.3",
 		"elysia": "^1.4.34",
 		"logixlysia": "^6.20.2",
-		"postgres": "^4.3.0"
+		"postgres": "^4.3.0",
+		"stripe": "^23.4.0"
 	},
 	"devDependencies": {
 		"@types/bun": "^1.5.0",
 		"bun-types": "^1.5.0",
-		"drizzle-kit": "^1.0.0-rc.6",
+		"drizzle-kit": "^0.31.11",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.7.1"
 	},
