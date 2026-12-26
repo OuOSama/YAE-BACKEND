@@ -9,7 +9,7 @@ import { yaeLoggerPlugin } from '@/plugins/logger'
 import { memCheckPlugin } from '@/plugins/mem-check'
 import { yaeOpenApiPlugin } from '@/plugins/openapi'
 
-import { billing } from './modules/billing'
+import { billing } from './modules/payments'
 
 const app = new Elysia({ name: 'YAE-BACKEND' })
 	.use(yaeLoggerPlugin)

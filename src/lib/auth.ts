@@ -6,9 +6,9 @@ import { and, eq } from 'drizzle-orm'
 
 import { db } from '@/database/client' // your drizzle instance
 import { table } from '@/database/schema'
-import { products } from '@/database/schema/billing/products'
+import { products } from '@/database/schema/payments/products'
 import { stripeClient } from '@/lib/stripe'
-import { handleStripeEvent } from '@/modules/billing/service'
+import { handleStripeEvent } from '@/modules/payments/service'
 
 export const auth = betterAuth({
 	appName: 'YAE',

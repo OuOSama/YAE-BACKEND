@@ -1,7 +1,7 @@
 import type Stripe from 'stripe'
 
 import { db } from '@/database/client'
-import { orders } from '@/database/schema/billing/orders'
+import { orders } from '@/database/schema/payments/orders'
 
 export async function handleStripeEvent(event: Stripe.Event) {
 	if (
