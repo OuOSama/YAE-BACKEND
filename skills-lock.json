@@ -21,11 +21,6 @@
 			"source": "better-auth/skills",
 			"sourceType": "github"
 		},
-		"drizzle": {
-			"computedHash": "c91331769b0cf9a9f5592d9ea5cf0998fdfcd81c4ed1fb0d8784ada819a797e9",
-			"source": "./node_modules/drizzle-kit/skills",
-			"sourceType": "local"
-		},
 		"elysiajs": {
 			"commit": "1466d85aa4f2a0fec91f71311e65bbfa91aa7dc5",
 			"computedHash": "a6c0405d2b902e2fe6227d612812d376f5ebb568ea55ec28634f92abf16485c4",
