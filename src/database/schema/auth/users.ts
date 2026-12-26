@@ -7,6 +7,7 @@ export const users = pgTable('users', {
 	email: t.varchar('email', { length: 255 }).notNull().unique(),
 	emailVerified: t.boolean('email_verified').notNull(),
 	image: t.text('image'),
+	stripeCustomerId: t.text('stripe_customer_id'),
 	createdAt: t.timestamp('created_at', { precision: 6, withTimezone: true }).notNull(),
 	updatedAt: t.timestamp('updated_at', { precision: 6, withTimezone: true }).notNull(),
 })
