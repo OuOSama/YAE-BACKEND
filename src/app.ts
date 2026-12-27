@@ -9,7 +9,7 @@ import { yaeLoggerPlugin } from '@/plugins/logger'
 import { memCheckPlugin } from '@/plugins/mem-check'
 import { yaeOpenApiPlugin } from '@/plugins/openapi'
 
-import { billing } from './modules/payments'
+import { payments } from './modules/payments'
 
 const app = new Elysia({ name: 'YAE-BACKEND' })
 	.use(yaeLoggerPlugin)
@@ -18,7 +18,7 @@ const app = new Elysia({ name: 'YAE-BACKEND' })
 	.use(yaeAuthPlugin)
 	.use(memCheckPlugin)
 	.use(userManage)
-	.use(billing)
+	.use(payments)
 	.get('/', () => 'Hello Elysia')
 	.get('/user', ({ user }) => user, {
 		auth: true,

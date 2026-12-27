@@ -6,7 +6,7 @@ import { products } from '@/database/schema'
 import { stripeClient } from '@/lib/stripe'
 import { yaeAuthPlugin } from '@/plugins/betterAuth'
 
-export const billing = new Elysia({ name: 'payments', prefix: '/api/payments' })
+export const payments = new Elysia({ name: 'payments', prefix: '/api/payments' })
 	.use(yaeAuthPlugin)
 	.post(
 		'/checkout',
