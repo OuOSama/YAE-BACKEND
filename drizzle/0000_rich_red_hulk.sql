@@ -23,6 +23,15 @@ CREATE TABLE "orders" (
 	"paid_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "products" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"name" text NOT NULL,
+	"stripe_price_id" text NOT NULL,
+	"type" text NOT NULL,
+	"active" boolean DEFAULT true NOT NULL,
+	CONSTRAINT "products_stripe_price_id_unique" UNIQUE("stripe_price_id")
+);
+--> statement-breakpoint
 CREATE TABLE "sessions" (
 	"id" text PRIMARY KEY NOT NULL,
 	"user_id" text NOT NULL,
@@ -33,6 +42,26 @@ CREATE TABLE "sessions" (
 	"created_at" timestamp (6) with time zone NOT NULL,
 	"updated_at" timestamp (6) with time zone NOT NULL,
 	CONSTRAINT "sessions_token_unique" UNIQUE("token")
+);
+--> statement-breakpoint
+CREATE TABLE "subscriptions" (
+	"id" text PRIMARY KEY NOT NULL,
+	"plan" text NOT NULL,
+	"reference_id" text NOT NULL,
+	"stripe_customer_id" text,
+	"stripe_subscription_id" text,
+	"status" text DEFAULT 'incomplete' NOT NULL,
+	"period_start" timestamp with time zone,
+	"period_end" timestamp with time zone,
+	"trial_start" timestamp with time zone,
+	"trial_end" timestamp with time zone,
+	"cancel_at_period_end" boolean DEFAULT false,
+	"cancel_at" timestamp with time zone,
+	"canceled_at" timestamp with time zone,
+	"ended_at" timestamp with time zone,
+	"seats" integer,
+	"billing_interval" text,
+	"stripe_schedule_id" text
 );
 --> statement-breakpoint
 CREATE TABLE "test_user" (
@@ -52,6 +81,7 @@ CREATE TABLE "users" (
 	"email" varchar(255) NOT NULL,
 	"email_verified" boolean NOT NULL,
 	"image" text,
+	"stripe_customer_id" text,
 	"created_at" timestamp (6) with time zone NOT NULL,
 	"updated_at" timestamp (6) with time zone NOT NULL,
 	CONSTRAINT "users_email_unique" UNIQUE("email")
