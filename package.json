@@ -7,6 +7,7 @@
 		"prepare": "husky",
 		"db:gen": "bunx drizzle-kit generate",
 		"db:migrate": "bunx --env-file=.env.development.local drizzle-kit migrate",
+		"db:migrate_view_error": "bunx --env-file=.env.development.local src/lib/migrate.ts",
 		"db:push": "bunx --env-file=.env.development.local drizzle-kit push",
 		"local:webhook": "bunx @stripe/cli listen --all-snapshot --forward-to localhost:3001/api/auth/stripe/webhook",
 		"check": "bun lint --fix && bun fmt && bun check",
