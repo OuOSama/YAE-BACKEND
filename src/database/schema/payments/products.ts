@@ -1,9 +1,9 @@
 import * as t from 'drizzle-orm/pg-core'
-import { pgTable } from 'drizzle-orm/pg-core'
 
-export const products = pgTable('products', {
-	id: t.text('id').primaryKey(), // 'supporter'
+export const products = t.pgTable('products', {
+	id: t.uuid('id').primaryKey().defaultRandom(),
+	name: t.text('name').notNull(), // 'Supporter'
 	stripePriceId: t.text('stripe_price_id').notNull().unique(), // 'price_...'
-	type: t.text('type').notNull(), // 'one_time' | 'subscription'
+	type: t.text('type', { enum: ['one_time', 'subscription'] }).notNull(),
 	active: t.boolean('active').notNull().default(true),
 })
