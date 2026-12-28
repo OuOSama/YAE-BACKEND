@@ -8,5 +8,8 @@ declare module 'bun' {
 
 		DISCORD_CLIENT_ID: string
 		DISCORD_CLIENT_SECRET: string
+
+		STRIPE_SECRET_KEY: string
+		STRIPE_WEBHOOK_SECRET: string
 	}
 }
