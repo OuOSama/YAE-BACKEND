@@ -5,6 +5,7 @@ updates:
     target-branch: dev
     schedule:
       interval: weekly
+      
   - package-ecosystem: bun
     directory: /
     target-branch: dev
