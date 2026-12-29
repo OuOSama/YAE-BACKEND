@@ -8,6 +8,7 @@ import { yaeCorsPlugin } from '@/plugins/cors'
 import { yaeLoggerPlugin } from '@/plugins/logger'
 import { memCheckPlugin } from '@/plugins/mem-check'
 import { yaeOpenApiPlugin } from '@/plugins/openapi'
+import { yaeRateLimitPlugin } from '@/plugins/rate-limit/rate-limit'
 
 import { payments } from './modules/payments'
 
@@ -16,6 +17,7 @@ const app = new Elysia({ name: 'YAE-BACKEND' })
 	.use(yaeOpenApiPlugin)
 	.use(yaeCorsPlugin)
 	.use(yaeAuthPlugin)
+	.use(yaeRateLimitPlugin)
 	.use(memCheckPlugin)
 	.use(userManage)
 	.use(payments)
