@@ -63,6 +63,31 @@ Where new code belongs:
 - **Database**: `src/database/client.ts` uses `postgres` with `prepare: false` for Supabase transaction-mode pooling. Export schemas from `src/database/schema/` and re-export in `src/database/schema.ts` when shared or used by Better Auth.
 - **Environment**: Document variables in `.env.example` and declare Bun-used variables in `src/types/env.d.ts` (`FRONTEND_URL`, `BACKEND_URL`, `PORT`, `DATABASE_URL`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, optional `REDIS_URL`). *(Note: `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, and `BETTER_AUTH_API_KEY` appear in `.env.example` and `render.yaml` but are not in `src/types/env.d.ts`.)*
 
+## Git Commit Convention
+
+Always follow Conventional Commits with a leading Gitmoji in this exact spacing format:
+
+`<gitmoji> <type> ( <scope> ) : <description>`
+
+### Rules
+- **Format:** Single leading emoji + space + lowercase type + space + `( <scope> )` (with inner and outer spaces) + ` : ` (space before and after colon) + concise imperative lowercase description (no trailing period).
+- **Allowed Types & Gitmojis:**
+  - `🚀 feat`: New feature
+  - `🐛 fix`: Bug fix
+  - `♻️ refactor`: Code restructuring without behavior change
+  - `⚡ perf`: Performance improvement
+  - `🧪 test`: Adding or updating tests
+  - `📝 docs`: Documentation or `.env.example` updates
+  - `⚙️ chore`: Tooling, config, dependencies, or CI/CD
+  - `🎨 style`: Formatting or lint fixes only
+  - `🔒️ security`: Security hardening or auth/rate-limit fixes
+- **Scope:** Short kebab-case module/feature name inside padded parentheses (e.g., `( rate-limit )`, `( auth )`, `( logger )`, `( deps )`).
+- **Examples:**
+  - `🚀 feat ( rate-limit ) : add Elysia rate-limit plugin with Bun Redis fallback`
+  - `🐛 fix ( auth ) : handle expired session cookie gracefully`
+  - `🧪 test ( rate-limit ) : cover fail-open behavior on Redis error`
+  - `⚙️ chore ( deps ) : remove unused Upstash packages`
+
 ## Testing conventions
 
 - Use `bun:test` (`describe`, `expect`, `test`).
