@@ -1,124 +1,87 @@
 # YAE Backend Agent Guide
 
-## Project overview
+## Project purpose
 
-- Bun + TypeScript 7 backend using Elysia.
-- PostgreSQL with Drizzle ORM.
-- Better Auth for Discord OAuth and session-based authentication.
-- OpenAPI is enabled outside production.
-- CORS, logging, memory checks, authentication, and feature routes are registered as Elysia plugins.
+YAE Backend is a Bun + TypeScript 7 HTTP API built with Elysia for the YAE ecosystem. It handles Discord OAuth and session authentication via Better Auth, Stripe one-time payments and subscriptions, PostgreSQL persistence via Drizzle ORM, and Redis/in-memory rate limiting.
 
-## Working directory and imports
+## Exact commands
 
-- Run commands from the repository root.
-- Use Bun; do not add npm/yarn/pnpm workflows.
-- Use the `@/*` alias for source imports, which maps to `src/*`.
-- Keep module code under `src/modules/<feature>/`.
-- Keep reusable plugins under `src/plugins/`.
-- Keep database and environment helpers under `src/database/` and `src/lib/`.
+Run all commands from the repository root using `bun` (do not use `npm`, `yarn`, or `pnpm`):
 
-`src/app.ts` is the application composition entry point. `src/cluster.ts` forks one worker per available CPU for the compiled/Docker deployment.
+| Task | Command | Notes |
+| --- | --- | --- |
+| Install dependencies | `bun install` | CI uses `bun install --frozen-lockfile` |
+| Dev server | `bun run dev` | Watch mode on port `3001` (`NODE_ENV=development`) |
+| Production server | `bun run start` | Runs `src/app.ts` (`NODE_ENV=production`) |
+| Format check / fix | `bun fmt --no-script --check` / `bun fmt --no-script` | Bun built-in formatter (`bunfig.toml`) |
+| Lint check / fix | `bun lint --no-script` / `bun lint --no-script --fix` | Bun built-in linter (`bunfig.toml`) |
+| Type check | `bun check --no-script` | Bun built-in TypeScript check (`tsconfig.json`) |
+| Lint + format + type check | `bun run check` or `bun run typecheck` | Both invoke `bun lint --fix && bun fmt && bun check` |
+| Run tests | `bun test` | Runs `bun:test` suite (`__test__/rate-limit.test.ts`); no coverage by default |
+| Generate migrations | `bun run db:gen` | `bunx drizzle-kit generate` into `drizzle/` |
+| Apply migrations | `bun run db:migrate` | Uses `.env.development.local` |
+| View migration errors | `bun run db:migrate_view_error` | Runs `src/lib/migrate.ts` with `.env.development.local` |
+| Push dev schema | `bun run db:push` | Dev sync only; not a substitute for migrations |
+| Stripe local webhook | `bun run local:webhook` | Forwards to `localhost:3001/api/auth/stripe/webhook` |
+| Build compiled binary | `bun build --compile --minify-whitespace --minify-syntax --outfile server src/cluster.ts` | Used by `Dockerfile` |
 
-## Common commands
+## Folder structure
 
-```bash
-bun install
-bun run dev
-bun run start
-bun run typecheck
-bun run db:gen
-bun run db:migrate
-bun run db:push
-bun run check
-bun build --compile --minify-whitespace --minify-syntax --outfile server src/cluster.ts
+```text
+src/
+├── app.ts                    # Elysia app composition and server entry point
+├── cluster.ts                # Multi-worker cluster entry point for compiled builds
+├── database/
+│   ├── client.ts             # Drizzle + postgres.js client (transaction pooler, prepare: false)
+│   ├── schema.ts             # Aggregate Drizzle table exports
+│   └── schema/               # Table definitions (auth/, payments/, test_users.ts)
+├── lib/                      # Shared singletons/helpers (auth.ts, env.ts, migrate.ts, stripe.ts)
+├── modules/                  # Feature modules (payments/, users/)
+├── plugins/                  # Reusable Elysia plugins (betterAuth.ts, cors.ts, logger.ts, mem-check.ts, openapi.ts, rate-limit/)
+└── types/                    # Global TypeScript declarations (env.d.ts, lua.d.ts)
+__test__/                     # Bun test files (rate-limit.test.ts)
+drizzle/                      # Generated SQL migrations and snapshots
 ```
 
-- `bun run dev` starts the watch server on port `3001` by default.
-- `bun run check` runs the repository lint and format checks.
-- `bun run typecheck` runs TypeScript/Bun type checking.
-- `bun build ...` produces the compiled cluster entry point used by Docker.
-- Use `bun test` if test files are present or for new focused Bun tests.
-- Database migration scripts use `.env.development.local`; inspect environment values before running database commands.
+Where new code belongs:
+- Feature routes and business logic: `src/modules/<feature>/`
+- Reusable Elysia middleware/plugins: `src/plugins/`
+- Database schemas and client setup: `src/database/schema/` and `src/database/schema.ts`
+- Shared SDK clients or utilities: `src/lib/`
+- Type augmentations (such as `Bun.Env` or asset imports): `src/types/`
 
 ## Code conventions
 
-- Follow the existing tabs and semicolon-free TypeScript style.
-- Prefer named exports and named Elysia plugin instances.
-- Define routes and schema validation inline where appropriate.
-- Use Elysia `t` schemas for request and response validation.
-- Generate insert/update schemas with `drizzle-typebox` when they mirror Drizzle tables.
-- Chain `.use()` and route calls when preserving Elysia's inferred types.
-- Name shared plugins and use stable plugin names when deduplication is required.
-- Register parent hooks and plugins before routes that depend on them.
-- Independently declared plugins should declare their own dependencies with `.use()`.
-- Use `status()` for expected HTTP failures and thrown errors only for unexpected failures.
-- Avoid `as any`, `as unknown as`, or unnecessary casts.
+- **Formatting & style**: Tabs for indentation, single quotes, no semicolons, 100-char print width, sorted imports (`bunfig.toml`).
+- **Path aliases**: Use `@/*` for `src/*` imports (`tsconfig.json`), e.g. `src/modules/payments/index.ts`. *(Note: `src/app.ts` currently uses a relative import `./modules/payments`.)*
+- **Strict TypeScript**: `strict: true` and `noUncheckedIndexedAccess: true` (`tsconfig.json`). Avoid `any`, `@ts-ignore`, or unsafe casts; e.g., `src/plugins/rate-limit/rate-limit.ts` validates `unknown` Redis `EVAL` replies explicitly.
+- **Module pattern**: Organize features under `src/modules/<feature>/` with `index.ts` (routes/plugin) and optional `model.ts` (TypeBox schemas) and `service.ts` (business logic) when needed. Examples: `src/modules/payments/index.ts` + `src/modules/payments/service.ts` (uses `service.ts`, inline `t` body schema), and `src/modules/users/index.ts` (inline `createInsertSchema` + `t.Omit`, no `service.ts` or `model.ts`).
+- **Plugins & composition**: Export named Elysia plugin instances and compose them explicitly in `src/app.ts`. Declare plugin dependencies with `.use()` and use `.as('global')` for cross-cutting hooks (`src/plugins/cors.ts`, `src/plugins/logger.ts`, `src/plugins/rate-limit/rate-limit.ts`). *(Note: `AGENTS.md` prefers named plugins for deduplication, as in `src/plugins/betterAuth.ts`, `src/plugins/logger.ts`, and `src/plugins/rate-limit/rate-limit.ts`, though `src/plugins/cors.ts`, `src/plugins/mem-check.ts`, `src/plugins/openapi.ts`, and `src/modules/users/index.ts` omit `name`.)*
+- **Validation**: Use Elysia `t` schemas inline (`src/modules/payments/index.ts`) and `drizzle-typebox` (`createInsertSchema`) when mirroring Drizzle tables (`src/modules/users/index.ts`).
+- **Error handling**: Use `status()` for expected HTTP failures (e.g. `status(401)` in `src/plugins/betterAuth.ts`, `status(404)` / `status(502)` in `src/modules/payments/index.ts`, `status(429)` in `src/plugins/rate-limit/rate-limit.ts`). Throw errors only for unexpected failures.
+- **Authentication**: Protect routes with the `{ auth: true }` macro from `yaeAuthPlugin` (`src/plugins/betterAuth.ts`), which derives `user` and `session` and returns `401` when unauthenticated (used in `src/app.ts` and `src/modules/payments/index.ts`).
+- **Database**: `src/database/client.ts` uses `postgres` with `prepare: false` for Supabase transaction-mode pooling. Export schemas from `src/database/schema/` and re-export in `src/database/schema.ts` when shared or used by Better Auth.
+- **Environment**: Document variables in `.env.example` and declare Bun-used variables in `src/types/env.d.ts` (`FRONTEND_URL`, `BACKEND_URL`, `PORT`, `DATABASE_URL`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, optional `REDIS_URL`). *(Note: `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, and `BETTER_AUTH_API_KEY` appear in `.env.example` and `render.yaml` but are not in `src/types/env.d.ts`.)*
 
-## Module structure
+## Testing conventions
 
-For a new feature, follow this layout where it fits the feature:
+- Use `bun:test` (`describe`, `expect`, `test`).
+- Existing tests live in `__test__/` (see `__test__/rate-limit.test.ts`), exercising Elysia routes in-memory via `app.handle(new Request(...))` without opening a port or requiring external DB/Redis services.
 
-```text
-src/modules/<feature>/
-  index.ts   # routes and plugin composition
-  model.ts   # TypeBox validation schemas
-  service.ts # database-independent business logic
-```
+## Boundaries
 
-Keep handlers small. Move reusable data access and business logic into services, but do not introduce abstractions without a concrete need.
+Do not do the following without explicit user approval:
+- Run database migrations or schema pushes (`db:migrate`, `db:push`) against a real/shared database.
+- Edit generated files (`drizzle/` SQL migrations/snapshots, `bun.lock`) by hand.
+- Add or remove dependencies (`bun add` / `bun remove`) or introduce `npm`/`yarn`/`pnpm` lockfiles.
+- Read, modify, print secrets from, or commit `.env` or `.env.*.local` files.
+- Commit or push changes unless explicitly instructed.
 
-## Plugins and authentication
+## Done checklist (CI parity)
 
-- Compose plugins in `src/app.ts`.
-- Keep plugin behavior scoped and export a named plugin instance.
-- Protected routes use the existing `auth: true` macro.
-- The auth plugin derives `user` and `session` from the Better Auth session.
-- Return an unauthorized status through the macro rather than duplicating session lookup in handlers.
-- Mount auth, CORS, logging, OpenAPI, memory, and feature plugins explicitly; do not rely on accidental runtime inheritance for static types.
+Before finishing any change, run and verify all checks matching `.github/workflows/pull_request.yaml` and `.husky/pre-commit`:
 
-## Database
-
-- The aggregate Drizzle table export lives in `src/database/schema.ts`.
-- Export individual table schemas from feature files and add them to `table` only when auth or shared code needs access.
-- The database client uses the transaction pooler and disables prepared statements for this setup.
-- Use migrations as the default for persistent schema changes.
-- Generate migrations with `bun run db:gen`, then inspect the generated SQL and snapshot before applying it.
-- Use `bun run db:push` only for development database synchronization, not as a substitute for reviewed migrations.
-- Never place database credentials or auth secrets in source files.
-
-## Environment
-
-The repository uses variables documented in `.env.example`:
-
-- `PORT`
-- `BETTER_AUTH_SECRET`
-- `BETTER_AUTH_URL`
-- `DATABASE_URL`
-- `DISCORD_CLIENT_ID`
-- `DISCORD_CLIENT_SECRET`
-- `FRONTEND_URL`
-- `BACKEND_URL`
-- `BETTER_AUTH_API_KEY`
-
-Add new environment variables to `.env.example` and `src/types/env.d.ts` when they are required by Bun code.
-Do not read or print secret values in logs or commit `.env` or `.env.*.local` files.
-
-## Validation and change workflow
-
-1. Inspect the affected route, plugin, schema, and tests before editing.
-2. Make the smallest complete code change.
-3. Preserve Elysia's inferred types and add runtime validation at external boundaries.
-4. Add or update Bun tests for new behavior and rejection paths.
-5. Run `bun run typecheck`.
-6. Run `bun run check`.
-7. For route changes, exercise both success and failure responses.
-8. For database changes, verify generated migrations and run the smallest relevant database validation.
-
-There is no test suite or test convention in the repository yet. Add tests under a conventional `test/` directory or `*.test.ts` files beside the implementation, using `bun:test`.
-
-## Before finishing
-
-- Summarize the behavior changed and the files affected.
-- Report exact validation commands and their outcomes.
-- Call out migration requirements or remaining environment configuration.
-- Do not commit secrets, generated local configuration, or unrelated changes.
+1. `bun fmt --no-script --check` (or `bun run check` to auto-format/lint first)
+2. `bun lint --no-script`
+3. `bun check --no-script`
+4. `bun test`
