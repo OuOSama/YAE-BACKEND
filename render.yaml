@@ -11,23 +11,29 @@ projects:
             repo: https://github.com/OuOSama/YAE-BACKEND
             plan: free
             envVars:
-              - key: BETTER_AUTH_API_KEY
-                sync: false
-              - key: BACKEND_URL
-                sync: false
-              - key: FRONTEND_URL
-                sync: false
-              - key: DISCORD_CLIENT_SECRET
-                sync: false
-              - key: DISCORD_CLIENT_ID
-                sync: false
-              - key: DATABASE_URL
-                sync: false
-              - key: BETTER_AUTH_URL
+              - key: PORT
                 sync: false
               - key: BETTER_AUTH_SECRET
                 sync: false
-              - key: PORT
+              - key: BETTER_AUTH_URL
+                sync: false
+              - key: BETTER_AUTH_API_KEY
+                sync: false
+              - key: DATABASE_URL
+                sync: false
+              - key: DISCORD_CLIENT_ID
+                sync: false
+              - key: DISCORD_CLIENT_SECRET
+                sync: false
+              - key: FRONTEND_URL
+                sync: false
+              - key: BACKEND_URL
+                sync: false
+              - key: STRIPE_SECRET_KEY
+                sync: false
+              - key: STRIPE_WEBHOOK_SECRET
+                sync: false
+              - key: REDIS_URL
                 sync: false
             region: singapore
             dockerContext: .
